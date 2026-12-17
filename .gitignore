@@ -33,7 +33,6 @@ wheels/
 
 # Local-only audio scratch (not referenced by any fixture/log entry)
 media/log_assets/230120-woods.mp3
-media/log_assets/woods.mp3
 
 # OS files
 .DS_Store
