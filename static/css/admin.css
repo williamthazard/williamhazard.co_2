@@ -1,0 +1,814 @@
+/* ==========================================================================
+   THEME VARIABLES
+   ========================================================================== */
+
+/* Light theme / default */
+:root, [data-theme="light"] {
+    --body-bg: #f5f5f5 !important;
+    --body-fg: #222222 !important;
+    --body-quiet-color: #666 !important;
+    --body-loud-color: #000 !important;
+    --primary: #e0e0e0 !important;
+    --primary-fg: #222 !important;
+    --secondary: #d5d5d5 !important;
+    --breadcrumbs-bg: #e0e0e0 !important;
+    --breadcrumbs-fg: #333 !important;
+    --breadcrumbs-link-fg: #222 !important;
+    --header-bg: #e0e0e0 !important;
+    --header-color: #222 !important;
+    --header-link-color: #222 !important;
+    --link-fg: #222 !important;
+    --link-hover-color: #444 !important;
+    --link-selected-fg: #000 !important;
+    --border-color: #ccc !important;
+    --darkened-bg: #e8e8e8 !important;
+    --selected-bg: #d5d5d5 !important;
+    --selected-row: #e8e8e8 !important;
+    
+    /* Custom Element Variables */
+    --card-bg: #f5f5f5 !important;
+    --card-border: 1px solid #ccc !important;
+    --table-header-bg: #e8e8e8 !important;
+    --table-header-fg: #222 !important;
+    --table-row-bg: #f5f5f5 !important;
+    --table-row-fg: #222 !important;
+    --table-row-hover: #e8e8e8 !important;
+    --table-row-selected: #d5d5d5 !important;
+    --filter-bg: #e8e8e8 !important;
+    --filter-border: 1px solid #ccc !important;
+    --input-bg: #fff !important;
+    --input-fg: #222 !important;
+    --input-border: 1px solid #ccc !important;
+    --submit-row-bg: #e8e8e8 !important;
+    --submit-row-border: 1px solid #ccc !important;
+    --btn-bg: #e0e0e0 !important;
+    --btn-fg: #222 !important;
+    --btn-border: 1px solid #ccc !important;
+    --btn-hover: #d5d5d5 !important;
+    --btn-default-bg: #d0d0d0 !important;
+    --btn-default-hover: #c5c5c5 !important;
+}
+
+/* Explicit Dark theme */
+[data-theme="dark"] {
+    --body-bg: #222222 !important;
+    --body-fg: #e8e8e8 !important;
+    --body-quiet-color: #aaa !important;
+    --body-loud-color: #fff !important;
+    --primary: #333333 !important;
+    --primary-fg: #fff !important;
+    --secondary: #2a2a2a !important;
+    --breadcrumbs-bg: #2a2a2a !important;
+    --breadcrumbs-fg: #e8e8e8 !important;
+    --breadcrumbs-link-fg: #fff !important;
+    --header-bg: #1a1a1a !important;
+    --header-color: #fff !important;
+    --header-link-color: #fff !important;
+    --link-fg: #fff !important;
+    --link-hover-color: #e8e8e8 !important;
+    --link-selected-fg: #fff !important;
+    --border-color: #444 !important;
+    --darkened-bg: #333 !important;
+    --selected-bg: #444 !important;
+    --selected-row: #333 !important;
+    
+    /* Custom Element Variables */
+    --card-bg: #222222 !important;
+    --card-border: 1px solid #444 !important;
+    --table-header-bg: #2a2a2a !important;
+    --table-header-fg: #fff !important;
+    --table-row-bg: #222222 !important;
+    --table-row-fg: #e8e8e8 !important;
+    --table-row-hover: #2a2a2a !important;
+    --table-row-selected: #333333 !important;
+    --filter-bg: #2a2a2a !important;
+    --filter-border: 1px solid #444 !important;
+    --input-bg: #333333 !important;
+    --input-fg: #fff !important;
+    --input-border: 1px solid #555 !important;
+    --submit-row-bg: #2a2a2a !important;
+    --submit-row-border: 1px solid #444 !important;
+    --btn-bg: #444343 !important;
+    --btn-fg: #fff !important;
+    --btn-border: 1px solid #555 !important;
+    --btn-hover: #555555 !important;
+    --btn-default-bg: #666666 !important;
+    --btn-default-hover: #777777 !important;
+}
+
+/* System dark preference */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --body-bg: #222222 !important;
+        --body-fg: #e8e8e8 !important;
+        --body-quiet-color: #aaa !important;
+        --body-loud-color: #fff !important;
+        --primary: #333333 !important;
+        --primary-fg: #fff !important;
+        --secondary: #2a2a2a !important;
+        --breadcrumbs-bg: #2a2a2a !important;
+        --breadcrumbs-fg: #e8e8e8 !important;
+        --breadcrumbs-link-fg: #fff !important;
+        --header-bg: #1a1a1a !important;
+        --header-color: #fff !important;
+        --header-link-color: #fff !important;
+        --link-fg: #fff !important;
+        --link-hover-color: #e8e8e8 !important;
+        --link-selected-fg: #fff !important;
+        --border-color: #444 !important;
+        --darkened-bg: #333 !important;
+        --selected-bg: #444 !important;
+        --selected-row: #333 !important;
+        
+        /* Custom Element Variables */
+        --card-bg: #222222 !important;
+        --card-border: 1px solid #444 !important;
+        --table-header-bg: #2a2a2a !important;
+        --table-header-fg: #fff !important;
+        --table-row-bg: #222222 !important;
+        --table-row-fg: #e8e8e8 !important;
+        --table-row-hover: #2a2a2a !important;
+        --table-row-selected: #333333 !important;
+        --filter-bg: #2a2a2a !important;
+        --filter-border: 1px solid #444 !important;
+        --input-bg: #333333 !important;
+        --input-fg: #fff !important;
+        --input-border: 1px solid #555 !important;
+        --submit-row-bg: #2a2a2a !important;
+        --submit-row-border: 1px solid #444 !important;
+        --btn-bg: #444343 !important;
+        --btn-fg: #fff !important;
+        --btn-border: 1px solid #555 !important;
+        --btn-hover: #555555 !important;
+        --btn-default-bg: #666666 !important;
+        --btn-default-hover: #777777 !important;
+    }
+}
+
+
+/* ==========================================================================
+   STRUCTURAL & VALUE STYLES
+   ========================================================================== */
+
+body, input, select, textarea, button {
+    font-family: "Courier New", Courier, monospace !important;
+}
+
+#container {
+    background: var(--body-bg) !important;
+}
+
+#header {
+    background: var(--header-bg) !important;
+    color: var(--header-color) !important;
+}
+
+.module h2, .module th, .inline-group h2 {
+    background: var(--table-header-bg) !important;
+    color: var(--table-header-fg) !important;
+}
+
+div.breadcrumbs {
+    background: var(--breadcrumbs-bg) !important;
+    color: var(--breadcrumbs-fg) !important;
+}
+
+a:link, a:visited {
+    color: var(--link-fg) !important;
+}
+
+.module {
+    background: var(--card-bg) !important;
+    border: var(--card-border) !important;
+}
+
+#changelist table thead th {
+    background: var(--table-header-bg) !important;
+    border-bottom: var(--card-border) !important;
+}
+
+#changelist table tbody tr {
+    background: var(--table-row-bg) !important;
+    color: var(--table-row-fg) !important;
+}
+
+#changelist table tbody tr:hover {
+    background: var(--table-row-hover) !important;
+}
+
+#changelist table tbody tr.selected {
+    background: var(--table-row-selected) !important;
+}
+
+#changelist-filter {
+    background: var(--filter-bg) !important;
+    border-left: var(--filter-border) !important;
+}
+
+#changelist-filter h2 {
+    background: var(--header-bg) !important;
+    color: var(--header-color) !important;
+}
+
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=url], textarea, select {
+    background: var(--input-bg) !important;
+    color: var(--input-fg) !important;
+    border: var(--input-border) !important;
+}
+
+.submit-row {
+    background: var(--submit-row-bg) !important;
+    border: var(--submit-row-border) !important;
+}
+
+.button, input[type=submit], input[type=button], .submit-row a.deletelink {
+    background: var(--btn-bg) !important;
+    color: var(--btn-fg) !important;
+    border: var(--btn-border) !important;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+    background: var(--btn-hover) !important;
+}
+
+.button.default, input[type=submit].default {
+    background: var(--btn-default-bg) !important;
+}
+
+/* Dashboard rows & cells backgrounds */
+.module table tr {
+    background: var(--table-row-bg) !important;
+}
+
+.module table th, .module table td {
+    background: transparent !important;
+}
+
+.module table tr:hover {
+    background: var(--table-row-hover) !important;
+}
+
+
+/* ==========================================================================
+   LAYOUT
+   Every panel uses the same side padding, so headings, labels, fields and
+   table cells line up.
+   ========================================================================== */
+
+:root {
+    --gutter: 16px;
+    --font-family-primary: "Courier New", Courier, monospace !important;
+    --font-family-monospace: "Courier New", Courier, monospace !important;
+    --object-tools-bg: var(--btn-bg) !important;
+    --object-tools-fg: var(--btn-fg) !important;
+    --object-tools-hover-bg: var(--btn-hover) !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--body-quiet-color);
+    outline-offset: 2px;
+}
+
+:is(input, select, textarea):focus-visible {
+    outline-offset: -1px;
+}
+
+/* Header */
+
+#user-tools a, #logout-form button {
+    border-bottom-color: var(--border-color);
+}
+
+/* Panel headings */
+
+.module h2, .module caption, .inline-group h2, fieldset .fieldset-heading, #content-related .module h2, #changelist-filter h2 {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px var(--gutter);
+    border: 0;
+    border-bottom: var(--card-border);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Panel tables */
+
+.module:not(.calendarbox) table tr > :first-child {
+    padding-left: var(--gutter);
+}
+
+.module:not(.calendarbox) table tr > :last-child {
+    padding-right: var(--gutter);
+}
+
+.module table tr:last-child > * {
+    border-bottom: 0;
+}
+
+/* Dashboard */
+
+#content-related {
+    background: none;
+}
+
+#content-related .module h3 {
+    margin-top: 16px;
+}
+
+.dashboard .module table td a {
+    padding-right: 0;
+}
+
+/* Sidebar */
+
+#nav-sidebar {
+    box-sizing: border-box;
+    padding: 20px 12px 0;
+}
+
+#nav-sidebar .module {
+    margin-bottom: 16px;
+}
+
+#nav-sidebar .module caption {
+    padding: 8px 12px;
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+}
+
+#nav-sidebar .module tr > :first-child {
+    padding-left: 12px;
+}
+
+#nav-sidebar .module tr > :last-child {
+    padding-right: 12px;
+}
+
+#nav-sidebar .current-model {
+    background: var(--selected-bg) !important;
+}
+
+#nav-filter {
+    margin: 0 0 16px;
+    padding: 6px 12px;
+}
+
+/* Buttons above the content */
+
+.object-tools a:link, .object-tools a:visited,
+.object-tools a.viewsitelink, .object-tools a.addlink {
+    padding: 5px 12px;
+    border: var(--btn-border);
+    border-radius: 4px;
+    background-image: none;
+}
+
+.object-tools li {
+    height: auto;
+    margin-left: 0;
+}
+
+.object-tools li + li {
+    margin-left: 8px;
+}
+
+/* Forms */
+
+.form-row {
+    padding: 12px var(--gutter);
+}
+
+.description {
+    padding: 12px var(--gutter) 0;
+}
+
+.module > .form-row:last-child {
+    border-bottom: 0;
+}
+
+form .aligned .checkbox-row + div.help {
+    margin: 2px 0 0 22px;
+    padding: 0;
+}
+
+.aligned .checkbox-row input {
+    margin: 0;
+}
+
+.aligned .vCheckboxLabel {
+    width: auto;
+    padding: 0 0 0 9px;
+}
+
+.aligned label + div.readonly {
+    padding: 4px 0 0;
+}
+
+.colM .aligned .vLargeTextField {
+    box-sizing: border-box;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 24rem;
+    max-height: none;
+    padding: 10px 12px;
+    line-height: 1.5;
+    resize: vertical;
+    field-sizing: content;
+}
+
+.form-row .datetime input.vDateField, .form-row .datetime input.vTimeField {
+    box-sizing: border-box;
+    width: 9em;
+}
+
+.datetimeshortcuts, .aligned .datetimeshortcuts {
+    margin-left: 4px;
+}
+
+/* Permission names are longer than the box. */
+.selector option {
+    white-space: normal;
+}
+
+.calendar caption, .calendarbox h2, .clockbox h2 {
+    background: var(--btn-default-bg) !important;
+    color: var(--btn-fg) !important;
+}
+
+input[type=file] {
+    max-width: 100%;
+    padding: 0;
+}
+
+input[type=file]::file-selector-button {
+    margin-right: 10px;
+    padding: 5px 10px;
+    border: var(--btn-border);
+    border-radius: 4px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font: inherit;
+    cursor: pointer;
+}
+
+input[type=file]::file-selector-button:hover {
+    background: var(--btn-hover);
+}
+
+code {
+    color: var(--body-fg);
+    overflow-wrap: anywhere;
+}
+
+/* Attached files. The container query stacks the table when its panel is
+   narrow, whether from a small screen or the open sidebar. */
+
+.inline-group {
+    container-type: inline-size;
+    overflow: visible;
+}
+
+.inline-related fieldset {
+    box-sizing: border-box;
+}
+
+.inline-group thead th {
+    padding: 8px 10px;
+}
+
+.inline-group .original + * {
+    padding-left: var(--gutter);
+}
+
+.inline-group .tabular tbody td {
+    vertical-align: middle;
+}
+
+.inline-group .tabular .vTextField {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 10em;
+    margin: 0;
+}
+
+.inline-group thead th:last-child, .inline-group td.delete {
+    text-align: right;
+}
+
+.inline-group .inline-deletelink {
+    text-align: left;
+}
+
+/* The file field already shows the name. */
+.inline-group .tabular td.original p {
+    display: none;
+}
+
+.inline-group .tabular tr.has_original td {
+    padding-top: 8px;
+}
+
+.inline-group .tabular tr.add-row td {
+    padding: 10px var(--gutter);
+}
+
+.inline-group .tabular tr.add-row td a {
+    padding: 0 0 0 16px;
+    background-position: 0 1px;
+}
+
+@container (max-width: 680px) {
+    .inline-group .tabular thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .inline-group .tabular :is(table, tbody, tr:not(.empty-form), td) {
+        display: block;
+    }
+
+    .inline-group .tabular tr.form-row {
+        position: relative;
+        padding: 12px var(--gutter);
+        border-bottom: var(--card-border);
+    }
+
+    .inline-group .tabular tr.form-row td,
+    .inline-group .tabular tr.has_original td {
+        width: auto;
+        padding: 0 0 12px;
+        border: 0;
+    }
+
+    .inline-group .tabular tr.form-row td:is(.original, .delete) {
+        padding: 0;
+    }
+
+    .inline-group .tabular td::before {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--body-quiet-color);
+        font-size: 0.8125rem;
+    }
+
+    .inline-group .tabular td.field-file::before { content: "File"; }
+    .inline-group .tabular td.field-custom_filename::before { content: "Custom filename"; }
+    .inline-group .tabular td.field-copyable_snippet::before { content: "Media URL"; }
+
+    .inline-group .tabular tr:not(.has_original) td.delete {
+        position: absolute;
+        top: 12px;
+        right: var(--gutter);
+    }
+
+    .inline-group .tabular tr.has_original td.delete {
+        text-align: left;
+    }
+
+    .inline-group .tabular tr.has_original td.delete::before {
+        content: "Delete?";
+        display: inline;
+        margin-right: 8px;
+    }
+}
+
+/* Save buttons */
+
+.submit-row {
+    padding: 12px var(--gutter);
+    border-radius: 0;
+}
+
+.submit-row input, .submit-row a.deletelink, .submit-row a.closelink {
+    box-sizing: border-box;
+    height: 36px;
+    padding: 0 14px;
+    border: var(--btn-border);
+    font-size: 0.8125rem;
+    line-height: 34px;
+    text-align: center;
+}
+
+.submit-row input.default {
+    text-transform: none;
+}
+
+.submit-row-end {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* Login */
+
+.login #header {
+    align-items: center;
+}
+
+.login .submit-row {
+    padding: 16px 0 0;
+    border: 0 !important;
+    background: none !important;
+}
+
+.login .submit-row input {
+    width: 100%;
+    margin: 0;
+    text-transform: none;
+}
+
+/* Lists */
+
+#toolbar {
+    margin: 0;
+    padding: 10px var(--gutter);
+    border-top: 0;
+}
+
+#changelist .actions {
+    box-sizing: border-box;
+    padding: 10px var(--gutter);
+}
+
+#changelist .paginator {
+    padding: 10px var(--gutter);
+}
+
+#changelist table thead th {
+    white-space: normal;
+}
+
+#changelist table tbody :is(td, th) {
+    padding: 9px 10px;
+    vertical-align: middle;
+}
+
+#changelist table tr > .action-checkbox-column,
+#changelist table tr > .action-checkbox {
+    width: 13px;
+    padding-left: var(--gutter);
+    text-align: left;
+}
+
+#changelist table thead th.action-checkbox-column .text span {
+    padding: 8px 0;
+}
+
+#changelist table input[type=checkbox] {
+    display: block;
+}
+
+/* Sized by the space the list really has, which depends on the sidebar. */
+#changelist .changelist-form-container {
+    container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+    #changelist .nowrap {
+        white-space: normal;
+    }
+
+    #changelist table :is(td, th):not(.action-checkbox, .action-checkbox-column),
+    #changelist table thead th .text :is(a, span) {
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    #changelist table thead th:not(.action-checkbox-column) {
+        padding: 0 !important;
+    }
+
+    #changelist table tbody tr > :last-child {
+        padding-right: var(--gutter);
+    }
+
+    #changelist table thead th.sorted .text {
+        padding-right: 20px;
+    }
+
+    #changelist table thead .sortremove {
+        display: none;
+    }
+
+    /* Shown on the record itself; there is no room for them here. */
+    #changelist :is(.column-posted_to_bluesky, .column-posted_to_mastodon, .column-custom_filename, .column-first_name, .column-last_name,
+                    .field-posted_to_bluesky, .field-posted_to_mastodon, .field-custom_filename, .field-first_name, .field-last_name) {
+        display: none;
+    }
+}
+
+#changelist-filter {
+    margin: 0;
+}
+
+#changelist-filter h2 {
+    margin-bottom: 12px;
+}
+
+#changelist-filter :is(h3, ul, details summary) {
+    padding-right: var(--gutter);
+    padding-left: var(--gutter);
+}
+
+#change-history > p {
+    margin: 0;
+    padding: 12px var(--gutter);
+}
+
+
+/* Tablet: Django gives the header, breadcrumbs and content different edges here. */
+
+@media (max-width: 1024px) {
+    #header {
+        align-items: flex-start;
+    }
+
+    #content {
+        padding: 20px 30px;
+    }
+
+    /* Django enlarges labels along with inputs; only inputs need it (iOS zooms in on small ones). */
+    label {
+        font-size: 0.8125rem;
+    }
+
+    #changelist :is(.field-file, .field-custom_filename, .field-email) {
+        overflow-wrap: anywhere;
+    }
+
+    #changelist .actions {
+        gap: 8px 10px;
+    }
+
+    #changelist .actions label {
+        flex: 1 1 200px;
+        max-width: 360px;
+    }
+
+    #changelist .actions select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    #changelist .actions .button {
+        margin: 0;
+    }
+}
+
+/* Too narrow for the sidebar, a list and its filter side by side: the filter goes below. */
+
+@media (max-width: 900px) {
+    /* Otherwise they sit on top of the heading. */
+    .object-tools {
+        display: flow-root;
+        float: none;
+        overflow: visible;
+        margin: 0 0 15px;
+        padding: 0;
+    }
+
+    #changelist {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #changelist-filter {
+        flex-basis: auto;
+        border-top: var(--filter-border);
+        border-left: 0 !important;
+    }
+}
+
+/* Phone */
+
+@media (max-width: 767px) {
+    #content {
+        padding: 15px;
+    }
+
+    .welcome {
+        display: none;
+    }
+
+    .aligned .form-row > div {
+        width: auto;
+    }
+
+    .aligned .form-row .vTextField {
+        width: 100%;
+    }
+
+    .submit-row-end {
+        gap: 8px;
+        margin-left: 0;
+    }
+
+    .submit-row-end > * {
+        flex: 1;
+    }
+}
