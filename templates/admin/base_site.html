@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block title %}{{ title }} | {{ site_title|default:'william hazard admin' }}{% endblock %}
+{% block title %}{{ title }} | william hazard admin{% endblock %}
 
 {% block branding %}
 <h1 id="site-name"><a href="{% url 'admin:index' %}">william hazard admin</a></h1>
@@ -12,7 +12,10 @@
 <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
 {% endblock %}
 
-{% block extrastyle %}
+{% block welcome-msg %}<span class="welcome">{{ block.super }}</span>{% endblock %}
+
+{# Last stylesheet in <head>, so it can override Django's form and responsive rules. #}
+{% block responsive %}
 {{ block.super }}
 <link rel="stylesheet" type="text/css" href="{% static 'css/admin.css' %}">
 {% endblock %}

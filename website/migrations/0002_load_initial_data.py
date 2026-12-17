@@ -1,3 +1,5 @@
+from unittest import mock
+
 from django.core.management import call_command
 from django.db import migrations
 
@@ -6,7 +8,9 @@ import sys
 def load_fixture(apps, schema_editor):
     if 'test' in sys.argv:
         return
-    call_command('loaddata', 'website_fixture.json', app_label='website')
+    # loaddata uses today's models, whose newer columns don't exist yet at this point in history.
+    with mock.patch('django.core.serializers.python.apps', apps):
+        call_command('loaddata', 'website_fixture.json', app_label='website')
 
 def unload_fixture(apps, schema_editor):
     Page = apps.get_model('website', 'Page')

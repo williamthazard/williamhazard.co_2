@@ -113,6 +113,9 @@ def post_to_mastodon(entry):
 
 @receiver(post_save, sender=LogEntry)
 def handle_social_cross_posting(sender, instance, created, **kwargs):
+    if instance.is_draft:
+        return
+
     need_bluesky = instance.share_to_bluesky and not instance.posted_to_bluesky
     need_mastodon = instance.share_to_mastodon and not instance.posted_to_mastodon
     

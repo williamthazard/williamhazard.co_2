@@ -9,7 +9,7 @@ class LatestLogFeed(Feed):
     description = "entries by William Hazard."
 
     def items(self):
-        return LogEntry.objects.all()[:20]
+        return LogEntry.objects.filter(is_draft=False)[:20]
 
     def item_title(self, item):
         return f"log / {item.title}"

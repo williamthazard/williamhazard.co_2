@@ -83,7 +83,7 @@ from .models import LogEntry, LogAsset
 @writer_token_required
 def entries(request):
     full = request.GET.get("full") == "1"
-    rows = LogEntry.objects.order_by("-publish_date").prefetch_related("assets")
+    rows = LogEntry.objects.filter(is_draft=False).order_by("-publish_date").prefetch_related("assets")
     payload = []
     for e in rows:
         row = {
@@ -121,6 +121,9 @@ def entry(request, slug):
             return JsonResponse({"error": "title and content_markdown are required"}, status=400)
         date = parse_datetime(body["publish_date"]) if body.get("publish_date") else None
         e = LogEntry.objects.filter(slug=slug).first()
+        if e is not None and e.is_draft:
+            # The writer never syncs admin drafts, so it would be overwriting text it has not seen.
+            return JsonResponse({"error": f"{slug} is a draft in the admin; publish or delete it there first"}, status=409)
         created = e is None
         if created:
             e = LogEntry(slug=slug, publish_date=date or timezone.now())
